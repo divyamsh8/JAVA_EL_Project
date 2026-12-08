@@ -2,6 +2,7 @@ package com.demo.parentportal.controller;
 
 import com.demo.parentportal.dto.ApiResponse;
 import com.demo.parentportal.service.AbsenceReportService;
+import com.demo.parentportal.service.SseNotificationService;
 import com.demo.parentportal.service.StaffOperationsService;
 import com.demo.parentportal.service.StaffService;
 import com.demo.parentportal.service.WeakStudentService;
@@ -25,6 +26,7 @@ public class StaffController {
     private final StaffOperationsService staffOperationsService;
     private final AbsenceReportService absenceReportService;
     private final WeakStudentService weakStudentService;
+    private final SseNotificationService sseNotificationService;
 
     @GetMapping("/dashboard")
     public ResponseEntity<ApiResponse<Map<String, Object>>> getDashboard(Authentication auth) {
@@ -121,5 +123,17 @@ public class StaffController {
             Authentication auth, @PathVariable Long flagId, @RequestBody Map<String, Object> body) {
         String note = body.get("note") != null ? body.get("note").toString() : "Counseled";
         return ResponseEntity.ok(ApiResponse.ok(weakStudentService.markCounseled(auth.getName(), flagId, note)));
+    }
+
+    @PostMapping("/announcements")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> postAnnouncement(
+            Authentication auth, @RequestBody Map<String, Object> body) {
+        var staff = staffService.getStaffUser(auth.getName());
+        String title = body.get("title").toString();
+        String content = body.get("content").toString();
+        String priority = body.getOrDefault("priority", "NORMAL").toString();
+        sseNotificationService.sendNotification(staff.getTenantId(), null,
+                "[" + priority + "] " + title, content, "ANNOUNCEMENT");
+        return ResponseEntity.ok(ApiResponse.ok(Map.of("published", true, "title", title, "priority", priority)));
     }
 }

@@ -31,6 +31,7 @@ import { StaffClassOpsPage } from './pages/StaffClassOpsPage';
 import { StaffAbsencesPage } from './pages/StaffAbsencesPage';
 import { StaffWeakStudentsPage } from './pages/StaffWeakStudentsPage';
 import { StaffAnalyticsPage } from './pages/StaffAnalyticsPage';
+import { StaffAnnouncementsPage } from './pages/StaffAnnouncementsPage';
 import { BunkCalculatorPage } from './pages/BunkCalculatorPage';
 
 import { Header } from './components/Header';
@@ -200,6 +201,7 @@ export const App: React.FC = () => {
               <Route path="absences" element={<StaffAbsencesPage />} />
               <Route path="weak-students" element={<StaffWeakStudentsPage />} />
               <Route path="analytics" element={<StaffAnalyticsPage />} />
+              <Route path="announcements" element={<StaffAnnouncementsPage />} />
             </Route>
 
             {/* Authenticated Student Portal Routes */}

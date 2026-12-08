@@ -376,6 +376,10 @@ export const staffApi = {
     const res = await api.post(`/staff/weak-students/${id}/counsel`, { note });
     return res.data;
   },
+  postAnnouncement: async (payload: { title: string; content: string; priority: string }): Promise<ApiResponse<any>> => {
+    const res = await api.post('/staff/announcements', payload);
+    return res.data;
+  },
 };
 
 export const studentApi = {
