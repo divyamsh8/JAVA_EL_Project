@@ -77,7 +77,7 @@ export const Header: React.FC = () => {
         <span className="fs-4">{tenantConfig?.theme?.crestIcon || '🏛️'}</span>
         <div>
           <h5 className="mb-0 fw-bold text-navy text-truncate" style={{ maxWidth: 280 }}>
-            {tenantConfig?.name || 'Demo Institute of Engineering'}
+            {tenantConfig?.name || 'Institutional Portal'}
           </h5>
           <span className="badge bg-secondary-subtle text-secondary border d-none d-md-inline" style={{ fontSize: '0.7rem' }}>
             {tenantConfig?.slug?.toUpperCase() || 'DIE'} Autonomous Portal
@@ -92,7 +92,7 @@ export const Header: React.FC = () => {
             type="button"
             className={`btn btn-sm ${tenantSlug === 'die' ? 'btn-primary' : 'btn-light text-muted'}`}
             onClick={() => setTenantSlug('die')}
-            title="Demo Institute of Engineering (Contineo USN+DOB style)"
+            title="NIE Mysuru (Contineo USN+DOB style)"
           >
             🏛️ DIE
           </button>

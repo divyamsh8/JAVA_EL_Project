@@ -265,7 +265,7 @@ export const LoginPage: React.FC = () => {
         <div className="cn-logo-badge">
           <div className="cn-crest-icon">{tenantConfig?.theme?.crestIcon || '🏛️'}</div>
           <div>
-            <h1 className="cn-inst-title">{tenantConfig?.name || 'Demo Institute of Engineering'}</h1>
+            <h1 className="cn-inst-title">{tenantConfig?.name || 'Institutional Portal'}</h1>
             <p className="cn-inst-subtitle">
               An Autonomous Institution | Approved by AICTE, New Delhi | Accredited by NAAC with 'A+' Grade
             </p>

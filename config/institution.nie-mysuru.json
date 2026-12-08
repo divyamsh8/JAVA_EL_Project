@@ -1,0 +1,17 @@
+{
+  "slug": "die",
+  "fullName": "The National Institute of Engineering, Mysuru",
+  "shortName": "NIE Mysuru",
+  "tagline": "Autonomous Institution | Affiliated to VTU, Belagavi | Approved by AICTE",
+  "address": "Manandavadi Road, Mysuru, Karnataka - 570008",
+  "northCampusAddress": "No. 50 (Part), Koorgalli Village, Hootagalli Industrial Area, Mysuru - 570018",
+  "website": "https://www.nie.ac.in",
+  "contactEmail": "principal@nie.ac.in",
+  "contactPhone": "+91 821-4004900",
+  "logoUrl": "/branding/logo.svg",
+  "usnPattern": "T4NI{YY}{DEPT}{NNN}",
+  "primaryColor": "#1a4f8a",
+  "accentColor": "#2e7d32",
+  "departments": ["CSE", "ISE", "ECE", "MECH"],
+  "terms": ["Even term 2026", "Supply/Summer term 2025-2026", "Supply/Summer term 2025-2026 Part 2"]
+}

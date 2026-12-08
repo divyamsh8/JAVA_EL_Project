@@ -21,6 +21,7 @@ data/
 backend/data/
 *.log
 _backup/
+branding-local/
 _quarantine/
 
 # OS & IDE
