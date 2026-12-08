@@ -4,6 +4,7 @@ import com.demo.parentportal.dto.ApiResponse;
 import com.demo.parentportal.service.AbsenceReportService;
 import com.demo.parentportal.service.StaffOperationsService;
 import com.demo.parentportal.service.StaffService;
+import com.demo.parentportal.service.WeakStudentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -23,6 +24,7 @@ public class StaffController {
     private final StaffService staffService;
     private final StaffOperationsService staffOperationsService;
     private final AbsenceReportService absenceReportService;
+    private final WeakStudentService weakStudentService;
 
     @GetMapping("/dashboard")
     public ResponseEntity<ApiResponse<Map<String, Object>>> getDashboard(Authentication auth) {
@@ -107,5 +109,17 @@ public class StaffController {
         Boolean escalate = body.get("escalated") != null ? Boolean.valueOf(body.get("escalated").toString()) : null;
         return ResponseEntity.ok(ApiResponse.ok(
                 absenceReportService.updateAbsenceStatus(auth.getName(), reportId, status, remark, escalate)));
+    }
+
+    @GetMapping("/weak-students")
+    public ResponseEntity<ApiResponse<List<Map<String, Object>>>> getWeakStudents(Authentication auth) {
+        return ResponseEntity.ok(ApiResponse.ok(weakStudentService.getWeakStudentsForStaff(auth.getName())));
+    }
+
+    @PostMapping("/weak-students/{flagId}/counsel")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> markCounseled(
+            Authentication auth, @PathVariable Long flagId, @RequestBody Map<String, Object> body) {
+        String note = body.get("note") != null ? body.get("note").toString() : "Counseled";
+        return ResponseEntity.ok(ApiResponse.ok(weakStudentService.markCounseled(auth.getName(), flagId, note)));
     }
 }

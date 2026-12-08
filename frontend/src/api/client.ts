@@ -368,6 +368,14 @@ export const staffApi = {
     const res = await api.patch(`/staff/absences/${id}`, payload);
     return res.data;
   },
+  getWeakStudents: async (): Promise<ApiResponse<any[]>> => {
+    const res = await api.get('/staff/weak-students');
+    return res.data;
+  },
+  markCounseled: async (id: number, note: string): Promise<ApiResponse<any>> => {
+    const res = await api.post(`/staff/weak-students/${id}/counsel`, { note });
+    return res.data;
+  },
 };
 
 export const studentApi = {
