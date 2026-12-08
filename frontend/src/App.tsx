@@ -24,10 +24,12 @@ import { AdminLogsPage } from './pages/AdminLogsPage';
 import { AdminThemePage } from './pages/AdminThemePage';
 import { AdminModulesPage } from './pages/AdminModulesPage';
 import { AdminRulesPage } from './pages/AdminRulesPage';
+import { StaffDashboardPage } from './pages/StaffDashboardPage';
 
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { AdminSidebar } from './components/AdminSidebar';
+import { StaffSidebar } from './components/StaffSidebar';
 import { Footer } from './components/Footer';
 import { MobileBottomNav } from './components/MobileBottomNav';
 
@@ -77,6 +79,38 @@ const ProtectedRoute: React.FC<{ children: React.ReactElement }> = ({ children }
     return <Navigate to="/login" replace />;
   }
 
+  return children;
+};
+
+const StaffLayout: React.FC = () => {
+  return (
+    <div className="portal-layout">
+      <StaffSidebar />
+      <div className="portal-main">
+        <Header />
+        <main className="portal-content pb-5 mb-4 mb-md-0 pb-md-0">
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
+    </div>
+  );
+};
+
+const StaffRoute: React.FC<{ children: React.ReactElement }> = ({ children }) => {
+  const { user, isLoading } = useAuth();
+  if (isLoading) {
+    return (
+      <div className="min-vh-100 d-flex justify-content-center align-items-center">
+        <div className="spinner-border text-primary" />
+      </div>
+    );
+  }
+  if (!user) return <Navigate to="/login" replace />;
+  const role = user.role.toUpperCase();
+  if (!role.includes('FACULTY') && !role.includes('PROCTOR') && !role.includes('ADMIN')) {
+    return <Navigate to="/dashboard" replace />;
+  }
   return children;
 };
 
@@ -141,6 +175,33 @@ export const App: React.FC = () => {
               <Route path="/feedback" element={<FeedbackPage />} />
               <Route path="/mentors" element={<MentorAppointmentPage />} />
               <Route path="/change-password" element={<ChangePasswordPage />} />
+            </Route>
+
+            {/* Authenticated Staff Portal Routes */}
+            <Route
+              path="/staff"
+              element={
+                <StaffRoute>
+                  <StaffLayout />
+                </StaffRoute>
+              }
+            >
+              <Route index element={<StaffDashboardPage />} />
+            </Route>
+
+            {/* Authenticated Student Portal Routes */}
+            <Route
+              path="/student"
+              element={
+                <ProtectedRoute>
+                  <ParentLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<DashboardPage />} />
+              <Route path="attendance" element={<AttendancePage />} />
+              <Route path="marks" element={<CieMarksPage />} />
+              <Route path="timetable" element={<TimetablePage />} />
             </Route>
 
             {/* Authenticated Admin Console Routes */}

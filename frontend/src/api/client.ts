@@ -306,4 +306,34 @@ export const tenantApi = {
   },
 };
 
+export const staffApi = {
+  getDashboard: async (): Promise<ApiResponse<any>> => {
+    const res = await api.get('/staff/dashboard');
+    return res.data;
+  },
+  getMentees: async (): Promise<ApiResponse<any[]>> => {
+    const res = await api.get('/staff/mentees');
+    return res.data;
+  },
+};
+
+export const studentApi = {
+  getProfile: async (): Promise<ApiResponse<StudentProfile>> => {
+    const res = await api.get('/student/profile');
+    return res.data;
+  },
+  getAttendance: async (termId?: number): Promise<ApiResponse<AttendanceData>> => {
+    const res = await api.get('/student/attendance', { params: { termId } });
+    return res.data;
+  },
+  getMarks: async (termId?: number): Promise<ApiResponse<CieMarksData>> => {
+    const res = await api.get('/student/marks', { params: { termId } });
+    return res.data;
+  },
+  getTimetable: async (): Promise<ApiResponse<TimetableData>> => {
+    const res = await api.get('/student/timetable');
+    return res.data;
+  },
+};
+
 export default api;
