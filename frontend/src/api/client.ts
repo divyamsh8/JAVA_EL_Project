@@ -397,4 +397,15 @@ export const studentApi = {
   },
 };
 
+export const analyticsApi = {
+  getStaffAnalytics: async (): Promise<ApiResponse<any>> => {
+    const res = await api.get('/analytics/staff');
+    return res.data;
+  },
+  getAdminAnalytics: async (): Promise<ApiResponse<any>> => {
+    const res = await api.get('/analytics/admin');
+    return res.data;
+  },
+};
+
 export default api;
