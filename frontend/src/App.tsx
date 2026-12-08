@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './theme/ThemeContext';
@@ -24,15 +24,15 @@ import { AdminLogsPage } from './pages/AdminLogsPage';
 import { AdminThemePage } from './pages/AdminThemePage';
 import { AdminModulesPage } from './pages/AdminModulesPage';
 import { AdminRulesPage } from './pages/AdminRulesPage';
-import { StaffDashboardPage } from './pages/StaffDashboardPage';
-import { StaffAttendancePage } from './pages/StaffAttendancePage';
-import { StaffMarksPage } from './pages/StaffMarksPage';
-import { StaffClassOpsPage } from './pages/StaffClassOpsPage';
-import { StaffAbsencesPage } from './pages/StaffAbsencesPage';
-import { StaffWeakStudentsPage } from './pages/StaffWeakStudentsPage';
-import { StaffAnalyticsPage } from './pages/StaffAnalyticsPage';
-import { StaffAnnouncementsPage } from './pages/StaffAnnouncementsPage';
-import { BunkCalculatorPage } from './pages/BunkCalculatorPage';
+const StaffDashboardPage = lazy(() => import('./pages/StaffDashboardPage').then(m => ({ default: m.StaffDashboardPage })));
+const StaffAttendancePage = lazy(() => import('./pages/StaffAttendancePage').then(m => ({ default: m.StaffAttendancePage })));
+const StaffMarksPage = lazy(() => import('./pages/StaffMarksPage').then(m => ({ default: m.StaffMarksPage })));
+const StaffClassOpsPage = lazy(() => import('./pages/StaffClassOpsPage').then(m => ({ default: m.StaffClassOpsPage })));
+const StaffAbsencesPage = lazy(() => import('./pages/StaffAbsencesPage').then(m => ({ default: m.StaffAbsencesPage })));
+const StaffWeakStudentsPage = lazy(() => import('./pages/StaffWeakStudentsPage').then(m => ({ default: m.StaffWeakStudentsPage })));
+const StaffAnalyticsPage = lazy(() => import('./pages/StaffAnalyticsPage').then(m => ({ default: m.StaffAnalyticsPage })));
+const StaffAnnouncementsPage = lazy(() => import('./pages/StaffAnnouncementsPage').then(m => ({ default: m.StaffAnnouncementsPage })));
+const BunkCalculatorPage = lazy(() => import('./pages/BunkCalculatorPage').then(m => ({ default: m.BunkCalculatorPage })));
 
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
@@ -150,6 +150,7 @@ export const App: React.FC = () => {
     <ThemeProvider>
       <AuthProvider>
         <BrowserRouter>
+          <Suspense fallback={<div className="min-vh-100 d-flex justify-content-center align-items-center"><div className="spinner-border text-primary" /></div>}>
           <Routes>
             {/* Public & Term-Scoped Login Routes */}
             <Route path="/" element={<LoginPage />} />
@@ -241,6 +242,7 @@ export const App: React.FC = () => {
             {/* Fallback */}
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>
+          </Suspense>
         </BrowserRouter>
       </AuthProvider>
     </ThemeProvider>
