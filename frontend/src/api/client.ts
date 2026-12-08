@@ -444,4 +444,15 @@ export const facultySuiteApi = {
   getFeedback: async (subjectId: number): Promise<ApiResponse<any>> => (await api.get(`/staff/suite/subjects/${subjectId}/feedback`)).data,
 };
 
+export const insightsApi = {
+  getOverview: async (studentId?: number): Promise<ApiResponse<any>> =>
+    (await api.get('/student/insights/overview', { params: { studentId } })).data,
+  getProctorship: async (studentId?: number): Promise<ApiResponse<any>> =>
+    (await api.get('/student/insights/proctorship', { params: { studentId } })).data,
+  getLessonPlan: async (subjectId: number): Promise<ApiResponse<any>> =>
+    (await api.get(`/student/insights/lesson-plan/${subjectId}`)).data,
+  getRegistration: async (studentId?: number): Promise<ApiResponse<any[]>> =>
+    (await api.get('/student/insights/registration', { params: { studentId } })).data,
+};
+
 export default api;

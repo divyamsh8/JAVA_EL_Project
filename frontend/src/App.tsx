@@ -34,6 +34,9 @@ const StaffAnalyticsPage = lazy(() => import('./pages/StaffAnalyticsPage').then(
 const StaffAnnouncementsPage = lazy(() => import('./pages/StaffAnnouncementsPage').then(m => ({ default: m.StaffAnnouncementsPage })));
 const StaffSuitePage = lazy(() => import('./pages/StaffSuitePage').then(m => ({ default: m.StaffSuitePage })));
 const BunkCalculatorPage = lazy(() => import('./pages/BunkCalculatorPage').then(m => ({ default: m.BunkCalculatorPage })));
+const InsightsPage = lazy(() => import('./pages/InsightsPage').then(m => ({ default: m.InsightsPage })));
+const ProctorshipPage = lazy(() => import('./pages/ProctorshipPage').then(m => ({ default: m.ProctorshipPage })));
+const LessonPlanPage = lazy(() => import('./pages/LessonPlanPage').then(m => ({ default: m.LessonPlanPage })));
 
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
@@ -221,6 +224,9 @@ export const App: React.FC = () => {
               <Route path="marks" element={<CieMarksPage />} />
               <Route path="timetable" element={<TimetablePage />} />
               <Route path="bunk-calculator" element={<BunkCalculatorPage />} />
+              <Route path="insights" element={<InsightsPage />} />
+              <Route path="proctorship" element={<ProctorshipPage />} />
+              <Route path="lesson-plan/:subjectId" element={<LessonPlanPage />} />
             </Route>
 
             {/* Authenticated Admin Console Routes */}
