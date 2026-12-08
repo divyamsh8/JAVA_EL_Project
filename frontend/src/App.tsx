@@ -32,6 +32,7 @@ const StaffAbsencesPage = lazy(() => import('./pages/StaffAbsencesPage').then(m 
 const StaffWeakStudentsPage = lazy(() => import('./pages/StaffWeakStudentsPage').then(m => ({ default: m.StaffWeakStudentsPage })));
 const StaffAnalyticsPage = lazy(() => import('./pages/StaffAnalyticsPage').then(m => ({ default: m.StaffAnalyticsPage })));
 const StaffAnnouncementsPage = lazy(() => import('./pages/StaffAnnouncementsPage').then(m => ({ default: m.StaffAnnouncementsPage })));
+const StaffSuitePage = lazy(() => import('./pages/StaffSuitePage').then(m => ({ default: m.StaffSuitePage })));
 const BunkCalculatorPage = lazy(() => import('./pages/BunkCalculatorPage').then(m => ({ default: m.BunkCalculatorPage })));
 
 import { Header } from './components/Header';
@@ -203,6 +204,7 @@ export const App: React.FC = () => {
               <Route path="weak-students" element={<StaffWeakStudentsPage />} />
               <Route path="analytics" element={<StaffAnalyticsPage />} />
               <Route path="announcements" element={<StaffAnnouncementsPage />} />
+              <Route path="suite" element={<StaffSuitePage />} />
             </Route>
 
             {/* Authenticated Student Portal Routes */}

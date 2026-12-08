@@ -16,6 +16,7 @@ export const StaffSidebar: React.FC = () => {
     { to: '/staff/weak-students', label: isProctor ? 'Weak Students & Mentees' : 'Weak Students', icon: <Users size={18} /> },
     { to: '/staff/analytics', label: 'Analytics', icon: <BarChart2 size={18} /> },
     { to: '/staff/announcements', label: 'Announcements', icon: <Megaphone size={18} /> },
+    { to: '/staff/suite', label: 'Academic Suite (OBE/Leave)', icon: <LayoutDashboard size={18} /> },
   ];
 
   return (

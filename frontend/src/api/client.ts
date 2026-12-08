@@ -428,4 +428,20 @@ export const analyticsApi = {
   },
 };
 
+export const facultySuiteApi = {
+  getProfile: async (): Promise<ApiResponse<any>> => (await api.get('/staff/suite/profile')).data,
+  getLessonPlan: async (subjectId: number): Promise<ApiResponse<any[]>> => (await api.get(`/staff/suite/subjects/${subjectId}/lesson-plan`)).data,
+  markTopicCovered: async (topicId: number, remarks = ''): Promise<ApiResponse<any>> => (await api.post(`/staff/suite/lesson-plan/${topicId}/cover`, { remarks })).data,
+  getCourseFiles: async (subjectId: number): Promise<ApiResponse<any[]>> => (await api.get(`/staff/suite/subjects/${subjectId}/course-files`)).data,
+  getCoAttainment: async (subjectId: number): Promise<ApiResponse<any[]>> => (await api.get(`/staff/suite/subjects/${subjectId}/co-attainment`)).data,
+  getAssignments: async (subjectId: number): Promise<ApiResponse<any[]>> => (await api.get(`/staff/suite/subjects/${subjectId}/assignments`)).data,
+  createAssignment: async (subjectId: number, payload: { title: string; description: string; dueDate: string; maxMarks: number }): Promise<ApiResponse<any>> =>
+    (await api.post(`/staff/suite/subjects/${subjectId}/assignments`, payload)).data,
+  getExamDuties: async (): Promise<ApiResponse<any>> => (await api.get('/staff/suite/exam-duties')).data,
+  getLeaveData: async (): Promise<ApiResponse<any>> => (await api.get('/staff/suite/leave')).data,
+  applyLeave: async (payload: { leaveType: string; startDate: string; endDate: string; reason: string }): Promise<ApiResponse<any>> =>
+    (await api.post('/staff/suite/leave', payload)).data,
+  getFeedback: async (subjectId: number): Promise<ApiResponse<any>> => (await api.get(`/staff/suite/subjects/${subjectId}/feedback`)).data,
+};
+
 export default api;
