@@ -395,6 +395,22 @@ export const studentApi = {
     const res = await api.get('/student/timetable');
     return res.data;
   },
+  getBunkCalculator: async (whatIfSkip = 0): Promise<ApiResponse<any>> => {
+    const res = await api.get('/student/bunk-calculator', { params: { whatIfSkip } });
+    return res.data;
+  },
+  getPolls: async (): Promise<ApiResponse<any[]>> => {
+    const res = await api.get('/student/polls');
+    return res.data;
+  },
+  createPoll: async (payload: { subjectId: number; question: string; targetDate: string }): Promise<ApiResponse<any>> => {
+    const res = await api.post('/student/polls', payload);
+    return res.data;
+  },
+  votePoll: async (pollId: number, vote: string): Promise<ApiResponse<any>> => {
+    const res = await api.post(`/student/polls/${pollId}/vote`, { vote });
+    return res.data;
+  },
 };
 
 export const analyticsApi = {

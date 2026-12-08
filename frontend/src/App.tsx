@@ -31,6 +31,7 @@ import { StaffClassOpsPage } from './pages/StaffClassOpsPage';
 import { StaffAbsencesPage } from './pages/StaffAbsencesPage';
 import { StaffWeakStudentsPage } from './pages/StaffWeakStudentsPage';
 import { StaffAnalyticsPage } from './pages/StaffAnalyticsPage';
+import { BunkCalculatorPage } from './pages/BunkCalculatorPage';
 
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
@@ -214,6 +215,7 @@ export const App: React.FC = () => {
               <Route path="attendance" element={<AttendancePage />} />
               <Route path="marks" element={<CieMarksPage />} />
               <Route path="timetable" element={<TimetablePage />} />
+              <Route path="bunk-calculator" element={<BunkCalculatorPage />} />
             </Route>
 
             {/* Authenticated Admin Console Routes */}
