@@ -315,6 +315,51 @@ export const staffApi = {
     const res = await api.get('/staff/mentees');
     return res.data;
   },
+  getSubjectRoster: async (subjectId: number): Promise<ApiResponse<any[]>> => {
+    const res = await api.get(`/staff/subjects/${subjectId}/roster`);
+    return res.data;
+  },
+  markBulkAttendance: async (payload: {
+    subjectId: number;
+    date: string;
+    reason?: string;
+    entries: { studentId: number; status: string }[];
+  }): Promise<ApiResponse<any>> => {
+    const res = await api.post('/staff/attendance/bulk', payload);
+    return res.data;
+  },
+  getSubjectMarks: async (subjectId: number): Promise<ApiResponse<any[]>> => {
+    const res = await api.get(`/staff/subjects/${subjectId}/marks`);
+    return res.data;
+  },
+  updateBulkMarks: async (payload: {
+    subjectId: number;
+    entries: { studentId: number; testName: string; maxMarks: number; marksObtained: number }[];
+  }): Promise<ApiResponse<any>> => {
+    const res = await api.post('/staff/marks/bulk', payload);
+    return res.data;
+  },
+  postClassUpdate: async (payload: {
+    subjectId: number;
+    updateType: string;
+    title: string;
+    content: string;
+  }): Promise<ApiResponse<any>> => {
+    const res = await api.post('/staff/class-updates', payload);
+    return res.data;
+  },
+  cancelOrRescheduleClass: async (payload: {
+    subjectId: number;
+    classDate: string;
+    periodSlot?: string;
+    status: string;
+    reason: string;
+    rescheduledDate?: string;
+    rescheduledSlot?: string;
+  }): Promise<ApiResponse<any>> => {
+    const res = await api.post('/staff/class-cancellations', payload);
+    return res.data;
+  },
 };
 
 export const studentApi = {

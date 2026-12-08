@@ -25,6 +25,9 @@ import { AdminThemePage } from './pages/AdminThemePage';
 import { AdminModulesPage } from './pages/AdminModulesPage';
 import { AdminRulesPage } from './pages/AdminRulesPage';
 import { StaffDashboardPage } from './pages/StaffDashboardPage';
+import { StaffAttendancePage } from './pages/StaffAttendancePage';
+import { StaffMarksPage } from './pages/StaffMarksPage';
+import { StaffClassOpsPage } from './pages/StaffClassOpsPage';
 
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
@@ -187,6 +190,9 @@ export const App: React.FC = () => {
               }
             >
               <Route index element={<StaffDashboardPage />} />
+              <Route path="attendance" element={<StaffAttendancePage />} />
+              <Route path="marks" element={<StaffMarksPage />} />
+              <Route path="class-ops" element={<StaffClassOpsPage />} />
             </Route>
 
             {/* Authenticated Student Portal Routes */}

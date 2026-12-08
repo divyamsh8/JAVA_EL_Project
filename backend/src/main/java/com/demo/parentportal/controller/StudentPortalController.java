@@ -42,16 +42,8 @@ public class StudentPortalController {
         return student;
     }
 
-    @GetMapping("/profile")
-    public ResponseEntity<ApiResponse<StudentProfileDTO>> getProfile(
-            Authentication auth, @RequestParam(required = false) Long studentId) {
-        Student student = getAuthenticatedStudent(auth, studentId);
-        return ResponseEntity.ok(ApiResponse.ok(
-                parentPortalService.getStudentProfile(student.getId())));
-    }
-
     @GetMapping("/attendance")
-    public ResponseEntity<ApiResponse<List<AttendanceDTO>>> getAttendance(
+    public ResponseEntity<ApiResponse<AttendanceDTO>> getAttendance(
             Authentication auth, @RequestParam(required = false) Long studentId, @RequestParam(required = false) Long termId) {
         Student student = getAuthenticatedStudent(auth, studentId);
         return ResponseEntity.ok(ApiResponse.ok(
@@ -59,7 +51,7 @@ public class StudentPortalController {
     }
 
     @GetMapping("/marks")
-    public ResponseEntity<ApiResponse<List<CieMarksDTO>>> getMarks(
+    public ResponseEntity<ApiResponse<CieMarksDTO>> getMarks(
             Authentication auth, @RequestParam(required = false) Long studentId, @RequestParam(required = false) Long termId) {
         Student student = getAuthenticatedStudent(auth, studentId);
         return ResponseEntity.ok(ApiResponse.ok(
@@ -67,7 +59,7 @@ public class StudentPortalController {
     }
 
     @GetMapping("/timetable")
-    public ResponseEntity<ApiResponse<List<TimetableDTO>>> getTimetable(
+    public ResponseEntity<ApiResponse<TimetableDTO>> getTimetable(
             Authentication auth, @RequestParam(required = false) Long studentId) {
         Student student = getAuthenticatedStudent(auth, studentId);
         return ResponseEntity.ok(ApiResponse.ok(

@@ -1,6 +1,7 @@
 package com.demo.parentportal.controller;
 
 import com.demo.parentportal.dto.ApiResponse;
+import com.demo.parentportal.service.StaffOperationsService;
 import com.demo.parentportal.service.StaffService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -8,6 +9,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
@@ -18,6 +20,7 @@ import java.util.Map;
 public class StaffController {
 
     private final StaffService staffService;
+    private final StaffOperationsService staffOperationsService;
 
     @GetMapping("/dashboard")
     public ResponseEntity<ApiResponse<Map<String, Object>>> getDashboard(Authentication auth) {
@@ -28,5 +31,64 @@ public class StaffController {
     @PreAuthorize("hasAnyRole('PROCTOR', 'SUPER_ADMIN', 'DEPT_ADMIN')")
     public ResponseEntity<ApiResponse<List<Map<String, Object>>>> getMentees(Authentication auth) {
         return ResponseEntity.ok(ApiResponse.ok(staffService.getMentees(auth.getName())));
+    }
+
+    @GetMapping("/subjects/{subjectId}/roster")
+    public ResponseEntity<ApiResponse<List<Map<String, Object>>>> getSubjectRoster(
+            Authentication auth, @PathVariable Long subjectId) {
+        return ResponseEntity.ok(ApiResponse.ok(staffOperationsService.getSubjectRoster(auth.getName(), subjectId)));
+    }
+
+    @PostMapping("/attendance/bulk")
+    @SuppressWarnings("unchecked")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> markBulkAttendance(
+            Authentication auth, @RequestBody Map<String, Object> body) {
+        Long subjectId = Long.valueOf(body.get("subjectId").toString());
+        LocalDate date = body.get("date") != null ? LocalDate.parse(body.get("date").toString()) : LocalDate.now();
+        String reason = body.get("reason") != null ? body.get("reason").toString() : null;
+        List<Map<String, Object>> entries = (List<Map<String, Object>>) body.get("entries");
+        return ResponseEntity.ok(ApiResponse.ok(
+                staffOperationsService.markBulkAttendance(auth.getName(), subjectId, date, reason, entries)));
+    }
+
+    @GetMapping("/subjects/{subjectId}/marks")
+    public ResponseEntity<ApiResponse<List<Map<String, Object>>>> getSubjectMarks(
+            Authentication auth, @PathVariable Long subjectId) {
+        return ResponseEntity.ok(ApiResponse.ok(staffOperationsService.getSubjectMarks(auth.getName(), subjectId)));
+    }
+
+    @PostMapping("/marks/bulk")
+    @SuppressWarnings("unchecked")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> updateBulkMarks(
+            Authentication auth, @RequestBody Map<String, Object> body) {
+        Long subjectId = Long.valueOf(body.get("subjectId").toString());
+        List<Map<String, Object>> entries = (List<Map<String, Object>>) body.get("entries");
+        return ResponseEntity.ok(ApiResponse.ok(
+                staffOperationsService.updateBulkMarks(auth.getName(), subjectId, entries)));
+    }
+
+    @PostMapping("/class-updates")
+    public ResponseEntity<ApiResponse<Object>> postClassUpdate(
+            Authentication auth, @RequestBody Map<String, Object> body) {
+        Long subjectId = Long.valueOf(body.get("subjectId").toString());
+        String type = body.get("updateType") != null ? body.get("updateType").toString() : "NOTE";
+        String title = body.get("title").toString();
+        String content = body.get("content").toString();
+        return ResponseEntity.ok(ApiResponse.ok(
+                staffOperationsService.postClassUpdate(auth.getName(), subjectId, type, title, content)));
+    }
+
+    @PostMapping("/class-cancellations")
+    public ResponseEntity<ApiResponse<Object>> cancelOrRescheduleClass(
+            Authentication auth, @RequestBody Map<String, Object> body) {
+        Long subjectId = Long.valueOf(body.get("subjectId").toString());
+        LocalDate classDate = LocalDate.parse(body.get("classDate").toString());
+        String periodSlot = body.get("periodSlot") != null ? body.get("periodSlot").toString() : null;
+        String status = body.get("status") != null ? body.get("status").toString() : "CANCELLED";
+        String reason = body.get("reason").toString();
+        LocalDate reschedDate = body.get("rescheduledDate") != null ? LocalDate.parse(body.get("rescheduledDate").toString()) : null;
+        String reschedSlot = body.get("rescheduledSlot") != null ? body.get("rescheduledSlot").toString() : null;
+        return ResponseEntity.ok(ApiResponse.ok(
+                staffOperationsService.cancelOrRescheduleClass(auth.getName(), subjectId, classDate, periodSlot, status, reason, reschedDate, reschedSlot)));
     }
 }
