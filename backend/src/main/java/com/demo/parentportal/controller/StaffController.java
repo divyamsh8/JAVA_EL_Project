@@ -1,6 +1,7 @@
 package com.demo.parentportal.controller;
 
 import com.demo.parentportal.dto.ApiResponse;
+import com.demo.parentportal.service.AbsenceReportService;
 import com.demo.parentportal.service.StaffOperationsService;
 import com.demo.parentportal.service.StaffService;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +22,7 @@ public class StaffController {
 
     private final StaffService staffService;
     private final StaffOperationsService staffOperationsService;
+    private final AbsenceReportService absenceReportService;
 
     @GetMapping("/dashboard")
     public ResponseEntity<ApiResponse<Map<String, Object>>> getDashboard(Authentication auth) {
@@ -90,5 +92,20 @@ public class StaffController {
         String reschedSlot = body.get("rescheduledSlot") != null ? body.get("rescheduledSlot").toString() : null;
         return ResponseEntity.ok(ApiResponse.ok(
                 staffOperationsService.cancelOrRescheduleClass(auth.getName(), subjectId, classDate, periodSlot, status, reason, reschedDate, reschedSlot)));
+    }
+
+    @GetMapping("/absences")
+    public ResponseEntity<ApiResponse<List<Map<String, Object>>>> getAbsenceReports(Authentication auth) {
+        return ResponseEntity.ok(ApiResponse.ok(absenceReportService.getAbsenceReportsForStaff(auth.getName())));
+    }
+
+    @PatchMapping("/absences/{reportId}")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> updateAbsenceReport(
+            Authentication auth, @PathVariable Long reportId, @RequestBody Map<String, Object> body) {
+        String status = body.get("status") != null ? body.get("status").toString() : null;
+        String remark = body.get("remark") != null ? body.get("remark").toString() : null;
+        Boolean escalate = body.get("escalated") != null ? Boolean.valueOf(body.get("escalated").toString()) : null;
+        return ResponseEntity.ok(ApiResponse.ok(
+                absenceReportService.updateAbsenceStatus(auth.getName(), reportId, status, remark, escalate)));
     }
 }

@@ -360,6 +360,14 @@ export const staffApi = {
     const res = await api.post('/staff/class-cancellations', payload);
     return res.data;
   },
+  getAbsenceReports: async (): Promise<ApiResponse<any[]>> => {
+    const res = await api.get('/staff/absences');
+    return res.data;
+  },
+  updateAbsenceReport: async (id: number, payload: { status?: string; remark?: string; escalated?: boolean }): Promise<ApiResponse<any>> => {
+    const res = await api.patch(`/staff/absences/${id}`, payload);
+    return res.data;
+  },
 };
 
 export const studentApi = {

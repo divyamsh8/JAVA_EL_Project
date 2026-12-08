@@ -27,6 +27,7 @@ public class StaffOperationsService {
     private final ClassUpdateRepository classUpdateRepository;
     private final ClassCancellationRepository classCancellationRepository;
     private final SseNotificationService sseNotificationService;
+    private final AbsenceReportService absenceReportService;
 
     @Transactional(readOnly = true)
     public List<Map<String, Object>> getSubjectRoster(String username, Long subjectId) {
@@ -108,6 +109,10 @@ public class StaffOperationsService {
                     .newStatus(newStatus)
                     .reason(reason != null ? reason : "Daily attendance")
                     .build());
+
+            if ("ABSENT".equals(newStatus)) {
+                absenceReportService.createAbsenceReportIfAbsent(staff.getTenantId(), student, subject, date);
+            }
 
             processed++;
         }
