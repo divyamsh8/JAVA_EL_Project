@@ -104,7 +104,11 @@ export const LoginPage: React.FC = () => {
 
       if (res.success && res.token && res.user) {
         login(res.token, res.user, res.siblings);
-        navigate('/dashboard');
+        const r = res.user.role.toUpperCase();
+        if (r.includes('ADMIN')) navigate('/admin');
+        else if (r.includes('FACULTY') || r.includes('PROCTOR')) navigate('/staff');
+        else if (r.includes('STUDENT')) navigate('/student');
+        else navigate('/dashboard');
       } else {
         setErrorMessage(res.message || 'You have entered an invalid username or password.');
         setAttemptsRemaining(res.attemptsRemaining);
@@ -132,11 +136,11 @@ export const LoginPage: React.FC = () => {
 
       if (res.success && res.token && res.user) {
         login(res.token, res.user, res.siblings);
-        if (res.user.role.includes('ADMIN')) {
-          navigate('/admin');
-        } else {
-          navigate('/dashboard');
-        }
+        const r = res.user.role.toUpperCase();
+        if (r.includes('ADMIN')) navigate('/admin');
+        else if (r.includes('FACULTY') || r.includes('PROCTOR')) navigate('/staff');
+        else if (r.includes('STUDENT')) navigate('/student');
+        else navigate('/dashboard');
       } else {
         setErrorMessage(res.message || 'Invalid administrator credentials.');
         setAttemptsRemaining(res.attemptsRemaining);

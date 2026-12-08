@@ -42,4 +42,13 @@ echo "=== Smoke Test: Admin (admin) ==="
 ADM_TOKEN=$(login "admin" "Admin@123")
 check_get "$ADM_TOKEN" "/analytics/admin"
 
+echo "=== Negative RBAC Checks (403) ==="
+CODE_STU_STAFF=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer $STU_TOKEN" "$BASE_URL/staff/dashboard")
+if [[ "$CODE_STU_STAFF" != "403" ]]; then echo "FAIL: student -> /staff/dashboard returned $CODE_STU_STAFF"; exit 1; fi
+echo "OK:   student -> /staff/dashboard -> 403"
+
+CODE_FAC_ADM=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer $FAC_TOKEN" "$BASE_URL/admin/stats")
+if [[ "$CODE_FAC_ADM" != "403" ]]; then echo "FAIL: faculty -> /admin/stats returned $CODE_FAC_ADM"; exit 1; fi
+echo "OK:   faculty -> /admin/stats -> 403"
+
 echo "ALL SMOKE TESTS PASSED!"
