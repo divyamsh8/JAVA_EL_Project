@@ -353,3 +353,52 @@ body {
   padding: 4px 8px;
   border-radius: 6px;
 }
+
+/* === Editorial Academic Design System (from NEW_frontend Stitch Export) === */
+:root {
+  --nie-ink-navy: #1B2A41;
+  --nie-warm-paper: #F6F2EA;
+  --nie-warm-paper-card: #FCFBF7;
+  --nie-brick-maroon: #8E2C2C;
+  --nie-antique-gold: #B8964A;
+  --nie-antique-gold-hairline: #D4C29A;
+  --nie-sage: #2F6B48;
+  --nie-amber: #8A4F0E;
+  --nie-outline: #D5CEC0;
+}
+
+body {
+  background-color: var(--nie-warm-paper);
+  color: var(--nie-ink-navy);
+  font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1, h2, h3, h4, .cn-inst-title {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  color: var(--nie-ink-navy);
+}
+
+.card {
+  background-color: var(--nie-warm-paper-card);
+  border: 1px solid var(--nie-outline) !important;
+  border-radius: 8px;
+}
+
+.btn-primary, .bg-primary {
+  background-color: var(--nie-ink-navy) !important;
+  border-color: var(--nie-ink-navy) !important;
+}
+
+.badge.bg-danger, .btn-danger {
+  background-color: var(--nie-brick-maroon) !important;
+  border-color: var(--nie-brick-maroon) !important;
+}
+
+.badge.bg-success, .btn-success {
+  background-color: var(--nie-sage) !important;
+  border-color: var(--nie-sage) !important;
+}
+
+table td, table th {
+  font-variant-numeric: tabular-nums;
+}
