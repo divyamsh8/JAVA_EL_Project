@@ -402,3 +402,89 @@ h1, h2, h3, h4, .cn-inst-title {
 table td, table th {
   font-variant-numeric: tabular-nums;
 }
+
+/* === Login Page Animations & Visual Polish (GPU-friendly, reduced-motion safe) === */
+@keyframes nieFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nieSubtleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.cn-landing {
+  background: radial-gradient(circle at 12% 18%, rgba(184, 150, 74, 0.10) 0%, transparent 45%),
+              radial-gradient(circle at 88% 82%, rgba(27, 42, 65, 0.08) 0%, transparent 50%),
+              var(--nie-warm-paper);
+}
+
+.cn-inst-header {
+  animation: nieFadeSlideUp 0.5s ease-out both;
+}
+
+.cn-welcome-col {
+  animation: nieFadeSlideUp 0.6s ease-out 0.08s both;
+}
+
+.cn-login-card {
+  animation: nieFadeSlideUp 0.65s ease-out 0.14s both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 10px 30px rgba(27, 42, 65, 0.08) !important;
+  border-top: 4px solid var(--nie-ink-navy) !important;
+}
+
+.cn-login-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(27, 42, 65, 0.12) !important;
+}
+
+.cn-notice-box {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  border-left: 4px solid var(--nie-antique-gold) !important;
+}
+
+.cn-notice-box:hover {
+  transform: translateX(3px);
+}
+
+.cn-term-link {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cn-term-link:hover {
+  transform: translateX(4px);
+}
+
+.cn-btn-login {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cn-btn-login:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(27, 42, 65, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cn-inst-header,
+  .cn-welcome-col,
+  .cn-login-card,
+  .cn-notice-box,
+  .cn-term-link,
+  .cn-btn-login {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
