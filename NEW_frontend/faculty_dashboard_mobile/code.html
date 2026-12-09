@@ -1,0 +1,381 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Dashboard (Mobile) — National Institution of Engineering</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink-navy': '#1B2A41',
+        'on-ink-navy': '#FFFFFF',
+        'warm-paper': '#F6F2EA',
+        'warm-paper-low': '#EFE9DD',
+        'warm-paper-card': '#FCFBF7',
+        'warm-paper-high': '#E6DFD1',
+        'brick-maroon': '#8E2C2C',
+        'on-brick-maroon': '#FFFFFF',
+        'brick-maroon-soft': '#F7E9E9',
+        'on-brick-maroon-soft': '#6E1E1E',
+        'antique-gold': '#B8964A',
+        'antique-gold-hairline': '#D4C29A',
+        'sage': '#2F6B48',
+        'on-sage': '#FFFFFF',
+        'sage-soft': '#E7F1EB',
+        'on-sage-soft': '#1F4D32',
+        'amber': '#8A4F0E',
+        'on-amber': '#FFFFFF',
+        'amber-soft': '#FBF0E1',
+        'on-amber-soft': '#6B3C08',
+        'primary': '#1B2A41',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#223148',
+        'on-primary-container': '#D5E3FF',
+        'secondary': '#8E2C2C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F7E9E9',
+        'on-secondary-container': '#6E1E1E',
+        'tertiary': '#765A12',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEFD4',
+        'on-tertiary-container': '#5B4300',
+        'error': '#9E2A2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FCEAEA',
+        'on-error-container': '#6E1E1E',
+        'background': '#F6F2EA',
+        'on-background': '#1B2A41',
+        'surface': '#F6F2EA',
+        'surface-container-lowest': '#FCFBF7',
+        'surface-container-low': '#F1ECE2',
+        'surface-container': '#EAE3D5',
+        'surface-container-high': '#E2DACB',
+        'on-surface': '#1B2A41',
+        'on-surface-variant': '#4A5568',
+        'outline': '#75777E',
+        'outline-variant': '#D5CEC0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Libre+Baskerville:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-page-enter { animation: slideFadeIn 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+    body.reduce-effects .animate-page-enter { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { .animate-page-enter { animation: none !important; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top Bar -->
+    <header class="sticky top-0 z-20 bg-ink-navy text-on-ink-navy border-b border-antique-gold-hairline/40 px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <svg class="w-7 h-7 shrink-0 text-antique-gold" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M18 3L5 8.5V17.5C5 25.4 10.55 32.5 18 34C25.45 32.5 31 25.4 31 17.5V8.5L18 3Z" stroke="currentColor" stroke-width="1.6"></path>
+          <path d="M12 14.5H24M18 11V24" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+        </svg>
+        <div class="min-w-0">
+          <p data-design-text-token="label-sm" class="font-headline text-label-sm text-on-ink-navy leading-tight">National Institution of Engineering</p>
+          <span data-design-text-token="label-sm" class="inline-block px-1.5 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Faculty</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <span data-design-text-token="label-sm" class="px-2 py-1 rounded bg-primary-container text-on-primary-container border border-antique-gold-hairline/30 font-label text-label-sm">Odd 26–27</span>
+        <button type="button" aria-label="Notifications: 4 unread" class="relative inline-flex items-center justify-center w-11 h-11 rounded text-on-ink-navy hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span data-design-text-token="label-sm" class="absolute top-1.5 right-1.5 min-w-4 h-4 px-1 rounded-full bg-brick-maroon text-on-brick-maroon font-label text-label-sm flex items-center justify-center tabular-nums">4</span>
+        </button>
+        <button type="button" aria-label="Dr. Kavitha Rao profile" class="w-11 h-11 rounded flex items-center justify-center">
+          <span class="w-8 h-8 rounded bg-tertiary-container text-on-tertiary-container font-label text-label-sm flex items-center justify-center">KR</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-4 py-5 flex flex-col gap-6 animate-page-enter">
+      <!-- Title & Primary Action -->
+      <section class="border-b border-antique-gold-hairline pb-4 flex flex-col gap-3">
+        <div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Tue, 8 Dec 2026 · Dr. Kavitha Rao</p>
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface mt-0.5">Faculty Dashboard</h1>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">how_to_reg</span>
+            <span data-design-text-token="label-md">Mark Attendance</span>
+          </button>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-md">Enter Marks</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Priority Alerts (Stacked Cards) -->
+      <section aria-label="Priority Alerts" class="flex flex-col gap-2.5">
+        <a href="#absence-alerts" class="min-h-[44px] bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded bg-brick-maroon-soft text-on-brick-maroon-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notification_important</span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">4 Open Absence Alerts</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tap to acknowledge or escalate</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#weak-students" class="min-h-[44px] bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded bg-amber-soft text-on-amber-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_down</span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">6 Weak Students Flagged</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Below 40% in CIE-2</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Pending Attendance -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-3">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Pending Attendance</h2>
+        <a href="#mark-attendance" class="min-h-[44px] px-3 py-2.5 rounded bg-brick-maroon-soft text-on-brick-maroon-soft border border-brick-maroon/25 flex items-center justify-between gap-2">
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md">BCS502 DBMS · V Sem B</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">10:15 AM · Room LH-301</p>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Mark</span>
+        </a>
+        <a href="#mark-attendance" class="min-h-[44px] px-3 py-2.5 rounded bg-amber-soft text-on-amber-soft border border-amber/25 flex items-center justify-between gap-2">
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md">BCS304 Lab · Batch B1</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Edit window closes in 02:14</p>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Edit</span>
+        </a>
+      </section>
+
+      <!-- Today's Classes -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-2.5">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Today&#39;s Classes</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">4 sessions</span>
+        </div>
+        <div class="divide-y divide-outline-variant">
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">09:00 AM · LH-204</p>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Data Structures (III-A)</p>
+            </div>
+            <span data-design-text-token="label-sm" class="px-2 py-1 rounded bg-sage-soft text-on-sage-soft font-label text-label-sm">Marked</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-brick-maroon tabular-nums">10:15 AM · LH-301</p>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">DBMS (V-B)</p>
+            </div>
+            <span data-design-text-token="label-sm" class="px-2 py-1 rounded bg-brick-maroon-soft text-on-brick-maroon-soft font-label text-label-sm">Pending</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">02:00 PM · Lab-2</p>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">DS Lab Batch B1</p>
+            </div>
+            <span data-design-text-token="label-sm" class="px-2 py-1 rounded bg-surface-container-low text-on-surface-variant font-label text-label-sm">Upcoming</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Syllabus Coverage -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-3">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Syllabus Coverage</h2>
+        <div class="flex items-center justify-between gap-3 p-3 rounded border border-outline-variant bg-surface">
+          <div class="flex items-center gap-3">
+            <svg class="w-10 h-10 shrink-0 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="#D5CEC0" stroke-width="4"></circle>
+              <circle cx="22" cy="22" r="18" fill="none" stroke="#2F6B48" stroke-width="4" stroke-dasharray="113.1" stroke-dashoffset="21.5" stroke-linecap="round"></circle>
+            </svg>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Data Structures</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">34 / 42 hrs</p>
+            </div>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-sage tabular-nums">81%</span>
+        </div>
+        <div class="flex items-center justify-between gap-3 p-3 rounded border border-outline-variant bg-surface">
+          <div class="flex items-center gap-3">
+            <svg class="w-10 h-10 shrink-0 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="#D5CEC0" stroke-width="4"></circle>
+              <circle cx="22" cy="22" r="18" fill="none" stroke="#8A4F0E" stroke-width="4" stroke-dasharray="113.1" stroke-dashoffset="29.4" stroke-linecap="round"></circle>
+            </svg>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">DBMS (BCS502)</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">29 / 39 hrs</p>
+            </div>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-amber tabular-nums">74%</span>
+        </div>
+      </section>
+
+      <!-- Demo Footer -->
+      <footer class="pt-2 pb-4 flex items-center justify-between gap-2 text-on-surface-variant">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">National Institution of Engineering</span>
+        <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm">DEMO – fictional data</span>
+      </footer>
+    </main>
+
+    <!-- Fixed Bottom Tab Bar (5 items, >=44px targets) -->
+    <nav aria-label="Mobile Primary Navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant grid grid-cols-5">
+      <a href="#home" aria-current="page" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 border-t-2 border-antique-gold text-on-surface">
+        <span class="material-symbols-outlined text-[20px] text-ink-navy" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="#attendance" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 border-t-2 border-transparent text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">how_to_reg</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Attendance</span>
+      </a>
+      <a href="#marks" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 border-t-2 border-transparent text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Marks</span>
+      </a>
+      <a href="#alerts" class="relative min-h-[56px] flex flex-col items-center justify-center gap-0.5 border-t-2 border-transparent text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Alerts</span>
+      </a>
+      <button id="more-sheet-btn" type="button" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 border-t-2 border-transparent text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">More</span>
+      </button>
+    </nav>
+
+    <!-- More Sheet (hidden by default) -->
+    <div id="more-sheet" role="dialog" aria-modal="true" aria-label="All Faculty Modules" class="hidden fixed inset-0 z-40 bg-ink-navy/40 flex items-end">
+      <div class="w-full bg-surface-container-lowest border-t border-antique-gold-hairline rounded-t-lg p-5 flex flex-col gap-4 max-h-[663px] overflow-y-auto" data-stitch-vh="max-h-[663px]===max-h-[75vh]">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Faculty Modules</h2>
+          <button id="close-more-sheet" type="button" aria-label="Close menu" class="w-11 h-11 flex items-center justify-center rounded border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="#subjects" class="min-h-[44px] px-3 py-2.5 rounded border border-outline-variant bg-surface flex items-center gap-2 font-label text-label-md text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>My Subjects
+          </a>
+          <a href="#lesson-plan" class="min-h-[44px] px-3 py-2.5 rounded border border-outline-variant bg-surface flex items-center gap-2 font-label text-label-md text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>Lesson Plan
+          </a>
+          <a href="#course-file" class="min-h-[44px] px-3 py-2.5 rounded border border-outline-variant bg-surface flex items-center gap-2 font-label text-label-md text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>Course File
+          </a>
+          <a href="#timetable" class="min-h-[44px] px-3 py-2.5 rounded border border-outline-variant bg-surface flex items-center gap-2 font-label text-label-md text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>Timetable
+          </a>
+          <a href="#exam-duties" class="min-h-[44px] px-3 py-2.5 rounded border border-outline-variant bg-surface flex items-center gap-2 font-label text-label-md text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>Exam Duties
+          </a>
+          <a href="#mentoring" class="min-h-[44px] px-3 py-2.5 rounded border border-outline-variant bg-surface flex items-center gap-2 font-label text-label-md text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">diversity_3</span>Mentoring
+          </a>
+          <a href="#reports" class="min-h-[44px] px-3 py-2.5 rounded border border-outline-variant bg-surface flex items-center gap-2 font-label text-label-md text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>Reports
+          </a>
+          <a href="#leave" class="min-h-[44px] px-3 py-2.5 rounded border border-outline-variant bg-surface flex items-center gap-2 font-label text-label-md text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_busy</span>Faculty Leave
+          </a>
+        </div>
+        <button id="mobile-reduce-effects" type="button" aria-pressed="false" class="min-h-[44px] px-4 py-2 rounded border border-outline-variant bg-surface-container-low font-label text-label-md text-on-surface flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">motion_photos_off</span>
+          <span>Reduce effects</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sheet = document.getElementById('more-sheet');
+      document.getElementById('more-sheet-btn')?.addEventListener('click', () => sheet?.classList.remove('hidden'));
+      document.getElementById('close-more-sheet')?.addEventListener('click', () => sheet?.classList.add('hidden'));
+      const redBtn = document.getElementById('mobile-reduce-effects');
+      redBtn?.addEventListener('click', () => {
+        const active = document.body.classList.toggle('reduce-effects');
+        redBtn.setAttribute('aria-pressed', String(active));
+      });
+    })();
+  </script>
+
+
+</body></html>

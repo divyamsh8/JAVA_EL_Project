@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Login (Mobile) — National Institution of Engineering</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink-navy': '#1B2A41',
+        'on-ink-navy': '#FFFFFF',
+        'warm-paper': '#F6F2EA',
+        'warm-paper-low': '#EFE9DD',
+        'warm-paper-card': '#FCFBF7',
+        'warm-paper-high': '#E6DFD1',
+        'brick-maroon': '#8E2C2C',
+        'on-brick-maroon': '#FFFFFF',
+        'brick-maroon-soft': '#F7E9E9',
+        'on-brick-maroon-soft': '#6E1E1E',
+        'antique-gold': '#B8964A',
+        'antique-gold-hairline': '#D4C29A',
+        'sage': '#2F6B48',
+        'on-sage': '#FFFFFF',
+        'sage-soft': '#E7F1EB',
+        'on-sage-soft': '#1F4D32',
+        'amber': '#8A4F0E',
+        'on-amber': '#FFFFFF',
+        'amber-soft': '#FBF0E1',
+        'on-amber-soft': '#6B3C08',
+        'primary': '#1B2A41',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#223148',
+        'on-primary-container': '#D5E3FF',
+        'secondary': '#8E2C2C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F7E9E9',
+        'on-secondary-container': '#6E1E1E',
+        'tertiary': '#765A12',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEFD4',
+        'on-tertiary-container': '#5B4300',
+        'error': '#9E2A2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FCEAEA',
+        'on-error-container': '#6E1E1E',
+        'background': '#F6F2EA',
+        'on-background': '#1B2A41',
+        'surface': '#F6F2EA',
+        'surface-container-lowest': '#FCFBF7',
+        'surface-container-low': '#F1ECE2',
+        'surface-container': '#EAE3D5',
+        'surface-container-high': '#E2DACB',
+        'on-surface': '#1B2A41',
+        'on-surface-variant': '#4A5568',
+        'outline': '#75777E',
+        'outline-variant': '#D5CEC0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Libre+Baskerville:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-page-enter { animation: slideFadeIn 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    body.reduce-effects .animate-page-enter { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { .animate-page-enter { animation: none !important; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Institutional Header (Same Crest Logo) -->
+    <header class="bg-ink-navy text-on-ink-navy border-b border-antique-gold-hairline/40 px-4 py-3.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <svg class="w-8 h-8 shrink-0 text-antique-gold" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M18 3L5 8.5V17.5C5 25.4 10.55 32.5 18 34C25.45 32.5 31 25.4 31 17.5V8.5L18 3Z" stroke="currentColor" stroke-width="1.5"></path>
+          <path d="M12 14.5H24M18 11V24M13.5 21.5C15 20.5 16.5 20.5 18 21.5C19.5 20.5 21 20.5 22.5 21.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+        </svg>
+        <div class="min-w-0">
+          <p data-design-text-token="label-sm" class="font-headline text-label-sm text-on-ink-navy leading-tight">National Institution of Engineering</p>
+          <span data-design-text-token="label-sm" class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Institutional Portal</span>
+        </div>
+      </div>
+      <button id="reduce-effects-btn" type="button" aria-pressed="false" aria-label="Reduce effects" class="w-11 h-11 rounded flex items-center justify-center text-on-primary-container hover:text-on-ink-navy">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">motion_photos_off</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-4 py-5 flex flex-col gap-6 animate-page-enter">
+      <!-- Term-Access Links -->
+      <section aria-label="Term Access">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mb-2">Select Academic Term</p>
+        <div role="tablist" aria-label="Academic Term" class="grid grid-cols-3 gap-1.5 p-1 rounded bg-surface-container-low border border-outline-variant">
+          <button type="button" role="tab" aria-selected="true" data-term="Even Term 2026" class="min-h-[44px] px-2 py-1.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface text-center">Even Term 2026</button>
+          <button type="button" role="tab" aria-selected="false" data-term="Supply/Summer 2025-26" class="min-h-[44px] px-2 py-1.5 rounded font-label text-label-sm text-on-surface-variant text-center">Supply 25–26</button>
+          <button type="button" role="tab" aria-selected="false" data-term="Supply/Summer Part 2" class="min-h-[44px] px-2 py-1.5 rounded font-label text-label-sm text-on-surface-variant text-center">Supply Part 2</button>
+        </div>
+      </section>
+
+      <!-- Login Card -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-4">
+        <div class="border-b border-antique-gold-hairline pb-3">
+          <p id="active-term-label" data-design-text-token="label-sm" class="font-label text-label-sm text-brick-maroon">Even Term 2026</p>
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface mt-0.5">Login to Your Account</h1>
+        </div>
+
+        <!-- Role Switcher -->
+        <div role="tablist" aria-label="Portal Role" class="grid grid-cols-3 gap-1.5 p-1 rounded bg-surface-container-low border border-outline-variant">
+          <button type="button" role="tab" aria-selected="true" class="min-h-[40px] rounded bg-ink-navy text-on-ink-navy font-label text-label-sm">Parent / Student</button>
+          <button type="button" role="tab" aria-selected="false" class="min-h-[40px] rounded text-on-surface-variant font-label text-label-sm">Staff</button>
+          <button type="button" role="tab" aria-selected="false" class="min-h-[40px] rounded text-on-surface-variant font-label text-label-sm">Admin</button>
+        </div>
+
+        <form class="flex flex-col gap-4" onsubmit="return false;">
+          <div>
+            <label for="mobile-username" data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-1.5">Username / USN</label>
+            <input id="mobile-username" type="text" placeholder="e.g. 1DM24CS001" class="w-full min-h-[44px] px-3 rounded bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface placeholder:text-on-surface-variant focus:border-antique-gold focus:ring-1 focus:ring-antique-gold">
+          </div>
+
+          <div>
+            <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface mb-1.5">Password (Date of Birth)</span>
+            <div class="grid grid-cols-3 gap-2">
+              <select aria-label="Day" class="min-h-[44px] px-2.5 rounded bg-surface border border-outline-variant font-body text-body-md text-on-surface focus:border-antique-gold focus:ring-1 focus:ring-antique-gold">
+                <option>Day</option>
+                <option selected>14</option>
+                <option>15</option>
+              </select>
+              <select aria-label="Month" class="min-h-[44px] px-2.5 rounded bg-surface border border-outline-variant font-body text-body-md text-on-surface focus:border-antique-gold focus:ring-1 focus:ring-antique-gold">
+                <option>Month</option>
+                <option selected>Aug</option>
+                <option>Sep</option>
+              </select>
+              <select aria-label="Year" class="min-h-[44px] px-2.5 rounded bg-surface border border-outline-variant font-body text-body-md text-on-surface focus:border-antique-gold focus:ring-1 focus:ring-antique-gold">
+                <option>Year</option>
+                <option selected>2006</option>
+                <option>2005</option>
+              </select>
+            </div>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-[44px] px-5 py-2.5 rounded bg-brick-maroon text-on-brick-maroon hover:bg-error font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sign In to Portal</span>
+          </button>
+
+          <div class="flex items-center justify-between pt-1">
+            <a href="#forgot-password" class="min-h-[44px] inline-flex items-center font-label text-label-md text-on-surface underline underline-offset-4">Forgot Password?</a>
+            <button id="open-failed-modal" type="button" class="min-h-[44px] inline-flex items-center font-label text-label-sm text-brick-maroon underline underline-offset-4">Preview Failed Modal</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Warm Welcome Panel & Notice Board -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-4">
+        <!-- Duotone Navy Campus Photo Placeholder -->
+        <div class="rounded bg-ink-navy text-on-ink-navy p-5 border border-antique-gold-hairline/40 flex flex-col items-center justify-center text-center gap-2 min-h-[120px]">
+          <span class="material-symbols-outlined text-[28px] text-antique-gold" aria-hidden="true">account_balance</span>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-ink-navy">Campus Gate — Archival Photo Placeholder</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">Duotone Navy Heritage Treatment</p>
+        </div>
+
+        <div class="border-b border-antique-gold-hairline pb-2.5 flex items-center justify-between">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Notice Board</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Updated 8 Dec</span>
+        </div>
+
+        <ul class="divide-y divide-outline-variant">
+          <li class="py-3 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-brick-maroon-soft text-on-brick-maroon-soft font-label text-label-sm">Important</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">08 Dec 2026</span>
+            </div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Even Term 2026 CIE-1 Time Table Published</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Check department notice board for hall allocations.</p>
+          </li>
+          <li class="py-3 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm">Pinned</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">04 Dec 2026</span>
+            </div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Supply/Summer 2025-26 Fee Window Open</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Last date without fine is 18 Dec 2026.</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant px-4 py-4 bg-surface-container-lowest flex items-center justify-between gap-2">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">National Institution of Engineering</span>
+      <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">DEMO – fictional data</span>
+    </footer>
+  </div>
+
+  <!-- Login Failed / Lockout Modal -->
+  <div id="failed-modal" role="dialog" aria-modal="true" aria-labelledby="failed-title" class="hidden fixed inset-0 z-50 bg-ink-navy/50 p-4 flex items-center justify-center">
+    <div class="w-full max-w-sm bg-surface-container-lowest border border-brick-maroon/40 rounded-lg p-5 flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <span class="w-10 h-10 rounded bg-brick-maroon-soft text-on-brick-maroon-soft flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">lock</span>
+        </span>
+        <div>
+          <h2 id="failed-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Login Failed</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">Invalid USN or Date of Birth. <strong class="text-brick-maroon">2 attempts remaining</strong> before temporary lockout.</p>
+        </div>
+      </div>
+      <div class="p-3 rounded bg-amber-soft text-on-amber-soft border border-amber/20 flex items-center justify-between">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Lockout Preview Timer</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">04:58</span>
+      </div>
+      <button id="close-failed-modal" type="button" class="w-full min-h-[44px] rounded bg-primary text-on-primary font-label text-label-lg">Try Again</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.getElementById('reduce-effects-btn')?.addEventListener('click', (e) => {
+        const active = document.body.classList.toggle('reduce-effects');
+        e.currentTarget.setAttribute('aria-pressed', String(active));
+      });
+      document.querySelectorAll('[data-term]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('active-term-label').textContent = btn.getAttribute('data-term');
+          btn.parentElement.querySelectorAll('[data-term]').forEach((t) => {
+            const sel = t === btn;
+            t.setAttribute('aria-selected', String(sel));
+            t.classList.toggle('bg-surface-container-lowest', sel);
+            t.classList.toggle('border', sel);
+            t.classList.toggle('border-outline-variant', sel);
+            t.classList.toggle('text-on-surface', sel);
+            t.classList.toggle('text-on-surface-variant', !sel);
+          });
+        });
+      });
+      const modal = document.getElementById('failed-modal');
+      document.getElementById('open-failed-modal')?.addEventListener('click', () => modal?.classList.remove('hidden'));
+      document.getElementById('close-failed-modal')?.addEventListener('click', () => modal?.classList.add('hidden'));
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,881 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Dashboard — National Institution of Engineering</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink-navy': '#1B2A41',
+        'on-ink-navy': '#FFFFFF',
+        'warm-paper': '#F6F2EA',
+        'warm-paper-low': '#EFE9DD',
+        'warm-paper-card': '#FCFBF7',
+        'warm-paper-high': '#E6DFD1',
+        'brick-maroon': '#8E2C2C',
+        'on-brick-maroon': '#FFFFFF',
+        'brick-maroon-soft': '#F7E9E9',
+        'on-brick-maroon-soft': '#6E1E1E',
+        'antique-gold': '#B8964A',
+        'antique-gold-hairline': '#D4C29A',
+        'sage': '#2F6B48',
+        'on-sage': '#FFFFFF',
+        'sage-soft': '#E7F1EB',
+        'on-sage-soft': '#1F4D32',
+        'amber': '#8A4F0E',
+        'on-amber': '#FFFFFF',
+        'amber-soft': '#FBF0E1',
+        'on-amber-soft': '#6B3C08',
+        'primary': '#1B2A41',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#223148',
+        'on-primary-container': '#D5E3FF',
+        'secondary': '#8E2C2C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F7E9E9',
+        'on-secondary-container': '#6E1E1E',
+        'tertiary': '#765A12',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEFD4',
+        'on-tertiary-container': '#5B4300',
+        'error': '#9E2A2B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FCEAEA',
+        'on-error-container': '#6E1E1E',
+        'background': '#F6F2EA',
+        'on-background': '#1B2A41',
+        'surface': '#F6F2EA',
+        'surface-container-lowest': '#FCFBF7',
+        'surface-container-low': '#F1ECE2',
+        'surface-container': '#EAE3D5',
+        'surface-container-high': '#E2DACB',
+        'on-surface': '#1B2A41',
+        'on-surface-variant': '#4A5568',
+        'outline': '#75777E',
+        'outline-variant': '#D5CEC0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Libre+Baskerville:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-page-enter {
+      animation: slideFadeIn 240ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .stagger-card {
+      animation: slideFadeIn 240ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .tilt-card {
+      transition: transform 140ms ease-out, border-color 140ms ease-out;
+      transform-style: preserve-3d;
+    }
+    body.reduce-effects .animate-page-enter,
+    body.reduce-effects .stagger-card {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    body.reduce-effects .tilt-card {
+      transition: none !important;
+      transform: none !important;
+    }
+    body.reduce-effects .ring-progress,
+    body.reduce-effects .bar-fill {
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-page-enter, .stagger-card { animation: none !important; }
+      .tilt-card, .ring-progress, .bar-fill { transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Ink-Navy Sidebar -->
+    <aside class="w-72 shrink-0 min-h-[1024px] bg-ink-navy text-on-ink-navy border-r border-antique-gold-hairline/30 flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Institutional Brand & Faculty Label -->
+        <div class="px-5 py-5 border-b border-antique-gold-hairline/25 flex items-center gap-3">
+          <svg class="w-8 h-8 shrink-0 text-antique-gold" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 3L5 8.5V17.5C5 25.4 10.55 32.5 18 34C25.45 32.5 31 25.4 31 17.5V8.5L18 3Z" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M12 14.5H24M18 11V24M13.5 21.5C15 20.5 16.5 20.5 18 21.5C19.5 20.5 21 20.5 22.5 21.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+          </svg>
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-headline text-label-sm text-on-ink-navy leading-tight">National Institution of Engineering</p>
+            <span data-design-text-token="label-sm" class="inline-block mt-1 px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Faculty</span>
+          </div>
+        </div>
+
+        <!-- Grouped Navigation -->
+        <nav aria-label="Faculty Portal Navigation" class="py-4 px-3 flex flex-col gap-5">
+          <div>
+            <p data-design-text-token="label-sm" class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-primary-container">Teaching</p>
+            <ul class="flex flex-col gap-0.5">
+              <li>
+                <a href="#dashboard" aria-current="page" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded bg-primary-container border-l-2 border-antique-gold text-on-ink-navy">
+                  <span class="material-symbols-outlined text-[18px] text-antique-gold" aria-hidden="true">dashboard</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+                </a>
+              </li>
+              <li>
+                <a href="#subjects" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">My Subjects &amp; Classes</span>
+                </a>
+              </li>
+              <li>
+                <a href="#lesson-plan" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Lesson Plan &amp; Syllabus</span>
+                </a>
+              </li>
+              <li>
+                <a href="#course-file" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Course File</span>
+                </a>
+              </li>
+              <li>
+                <a href="#timetable" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Timetable &amp; Operations</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p data-design-text-token="label-sm" class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-primary-container">Attendance</p>
+            <ul class="flex flex-col gap-0.5">
+              <li>
+                <a href="#mark-attendance" class="flex items-center justify-between min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">how_to_reg</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Mark Attendance</span>
+                  </span>
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-brick-maroon text-on-brick-maroon font-label text-label-sm tabular-nums">2</span>
+                </a>
+              </li>
+              <li>
+                <a href="#attendance-reports" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Attendance Reports</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p data-design-text-token="label-sm" class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-primary-container">Assessment &amp; Exams</p>
+            <ul class="flex flex-col gap-0.5">
+              <li>
+                <a href="#assessment-setup" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Assessment Setup</span>
+                </a>
+              </li>
+              <li>
+                <a href="#marks-entry" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Marks Entry</span>
+                </a>
+              </li>
+              <li>
+                <a href="#assignments" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Assignments</span>
+                </a>
+              </li>
+              <li>
+                <a href="#co-po" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_on</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">CO/PO Attainment</span>
+                </a>
+              </li>
+              <li>
+                <a href="#exam-duties" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Exam Duties</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p data-design-text-token="label-sm" class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-primary-container">Mentoring &amp; Alerts</p>
+            <ul class="flex flex-col gap-0.5">
+              <li>
+                <a href="#mentoring" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">diversity_3</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Mentoring &amp; Student 360</span>
+                </a>
+              </li>
+              <li>
+                <a href="#weak-students" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_down</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Weak Students</span>
+                </a>
+              </li>
+              <li>
+                <a href="#absence-alerts" class="flex items-center justify-between min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notification_important</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Absence Alerts</span>
+                  </span>
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-brick-maroon text-on-brick-maroon font-label text-label-sm tabular-nums">4</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p data-design-text-token="label-sm" class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-primary-container">Operations</p>
+            <ul class="flex flex-col gap-0.5">
+              <li>
+                <a href="#communication" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Communication</span>
+                </a>
+              </li>
+              <li>
+                <a href="#reports" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Reports &amp; Analytics</span>
+                </a>
+              </li>
+              <li>
+                <a href="#feedback" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Teaching Feedback</span>
+                </a>
+              </li>
+              <li>
+                <a href="#leave" class="flex items-center gap-3 min-h-[40px] px-3 py-2 rounded text-on-primary-container hover:bg-primary-container hover:text-on-ink-navy transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_busy</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Faculty Leave</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Demo Badge in Sidebar Footer -->
+      <div class="px-5 py-4 border-t border-antique-gold-hairline/25">
+        <span data-design-text-token="label-sm" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-primary-container text-on-primary-container border border-antique-gold-hairline/30 font-label text-label-sm">
+          DEMO – fictional data
+        </span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <label for="global-search" class="sr-only">Search USN, subject, or topic</label>
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Search USN (e.g. 1DM24CS001), subject, or topic..." class="w-full h-10 pl-9 pr-3 rounded bg-surface border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-antique-gold focus:ring-1 focus:ring-antique-gold">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label for="term-switcher" class="sr-only">Academic Term</label>
+          <select id="term-switcher" class="h-10 pl-3 pr-8 rounded bg-surface border border-outline-variant font-label text-label-md text-on-surface focus:border-antique-gold focus:ring-1 focus:ring-antique-gold">
+            <option>2026–27 · Odd Sem</option>
+            <option>2025–26 · Even Sem</option>
+          </select>
+
+          <button id="reduce-effects-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 h-10 px-3 rounded bg-surface border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-antique-gold transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">motion_photos_off</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Reduce effects</span>
+          </button>
+
+          <button id="toast-trigger-btn" type="button" aria-label="Notifications: 4 unread" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-outline-variant text-on-surface hover:border-antique-gold transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-sm" class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-brick-maroon text-on-brick-maroon font-label text-label-sm flex items-center justify-center tabular-nums">4</span>
+          </button>
+
+          <button type="button" class="inline-flex items-center gap-2.5 h-10 pl-2 pr-3 rounded bg-surface border border-outline-variant hover:border-antique-gold transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded bg-ink-navy text-on-ink-navy font-label text-label-sm flex items-center justify-center">KR</span>
+            <span class="text-left">
+              <span data-design-text-token="label-md" class="block font-label text-label-md text-on-surface leading-none">Dr. Kavitha Rao</span>
+              <span data-design-text-token="body-sm" class="block font-body text-body-sm text-on-surface-variant leading-tight">CSE · Assoc. Prof</span>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 px-8 py-8 pb-24 max-w-7xl w-full mx-auto flex flex-col gap-8 animate-page-enter">
+        <!-- Page Header & Quick Actions -->
+        <section class="flex flex-wrap items-end justify-between gap-4 border-b border-antique-gold-hairline pb-5">
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant mb-1">Tuesday, 8 Dec 2026 · Week 11</p>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Faculty Dashboard</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- State Preview Switcher -->
+            <div role="tablist" aria-label="Dashboard state preview" class="inline-flex items-center gap-1 p-1 rounded bg-surface-container-low border border-outline-variant">
+              <button type="button" role="tab" aria-selected="true" data-state-tab="live" class="px-2.5 py-1.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface">Live</button>
+              <button type="button" role="tab" aria-selected="false" data-state-tab="skeleton" class="px-2.5 py-1.5 rounded font-label text-label-md text-on-surface-variant hover:text-on-surface">Skeleton</button>
+              <button type="button" role="tab" aria-selected="false" data-state-tab="empty" class="px-2.5 py-1.5 rounded font-label text-label-md text-on-surface-variant hover:text-on-surface">Empty</button>
+              <button type="button" role="tab" aria-selected="false" data-state-tab="error" class="px-2.5 py-1.5 rounded font-label text-label-md text-on-surface-variant hover:text-on-surface">Error</button>
+            </div>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded bg-primary text-on-primary border border-primary hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-antique-gold transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">how_to_reg</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Mark Attendance</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low hover:border-antique-gold transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">edit_note</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Enter CIE Marks</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Live Dashboard State -->
+        <div id="state-live" class="flex flex-col gap-8">
+          <!-- Alert Strip (Absences, Weak Students, Approvals) -->
+          <section aria-label="Priority Alerts" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a href="#absence-alerts" class="tilt-card stagger-card bg-surface-container-lowest border border-outline-variant hover:border-brick-maroon rounded-lg p-4 flex items-center justify-between gap-4" style="animation-delay: 40ms;">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded bg-brick-maroon-soft text-on-brick-maroon-soft flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notification_important</span>
+                </span>
+                <div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Absence Alerts</p>
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums"><span class="count-up" data-target="4">4</span> Open Flags</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="shrink-0 px-2.5 py-1 rounded bg-brick-maroon-soft text-on-brick-maroon-soft font-label text-label-sm">Action Needed</span>
+            </a>
+
+            <a href="#weak-students" class="tilt-card stagger-card bg-surface-container-lowest border border-outline-variant hover:border-amber rounded-lg p-4 flex items-center justify-between gap-4" style="animation-delay: 80ms;">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded bg-amber-soft text-on-amber-soft flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_down</span>
+                </span>
+                <div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Weak Students</p>
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums"><span class="count-up" data-target="6">6</span> Below 40% CIE</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="shrink-0 px-2.5 py-1 rounded bg-amber-soft text-on-amber-soft font-label text-label-sm">Counseling</span>
+            </a>
+
+            <a href="#course-file" class="tilt-card stagger-card bg-surface-container-lowest border border-outline-variant hover:border-antique-gold rounded-lg p-4 flex items-center justify-between gap-4" style="animation-delay: 120ms;">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded bg-surface-container-low text-on-surface flex items-center justify-center shrink-0 border border-outline-variant">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">approval</span>
+                </span>
+                <div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">HOD Approvals</p>
+                  <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums"><span class="count-up" data-target="2">2</span> Pending</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="shrink-0 px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm">In Review</span>
+            </a>
+          </section>
+
+          <!-- Pending-Attendance Chips -->
+          <section aria-label="Pending Attendance Registers" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-wrap items-center justify-between gap-4 stagger-card" style="animation-delay: 160ms;">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-brick-maroon" aria-hidden="true">pending_actions</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pending Attendance Registers</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#mark-attendance" class="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-1.5 rounded bg-brick-maroon-soft text-on-brick-maroon-soft border border-brick-maroon/25 hover:border-brick-maroon transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">10:15 AM</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">BCS502 DBMS · V Sem B</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#mark-attendance" class="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-1.5 rounded bg-amber-soft text-on-amber-soft border border-amber/25 hover:border-amber transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">Yesterday</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">BCS304 Lab B1 (Edit Window: 02:14)</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- Two-Column Grid: Today's Classes Timeline + Syllabus Coverage Rings -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Today's Classes Timeline (7 cols) -->
+            <section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 stagger-card" style="animation-delay: 200ms;">
+              <div class="flex items-center justify-between gap-4 border-b border-outline-variant pb-4 mb-4">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Today&#39;s Classes Timeline</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">4 scheduled sessions · 1 lab batch</p>
+                </div>
+                <a href="#timetable" class="font-label text-label-md text-on-surface hover:text-brick-maroon underline underline-offset-4">Full Timetable</a>
+              </div>
+
+              <div class="divide-y divide-outline-variant">
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-4">
+                    <span data-design-text-token="mono-sm" class="w-20 shrink-0 font-mono text-mono-sm text-on-surface-variant tabular-nums">09:00 AM</span>
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Data Structures (BCS304)</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">III Sem CSE · Sec A · Room LH-204 · 58/62 present</p>
+                    </div>
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded bg-sage-soft text-on-sage-soft font-label text-label-sm shrink-0">Marked</span>
+                </div>
+
+                <div class="py-3.5 flex items-center justify-between gap-4 bg-surface-container-low/60 -mx-2 px-2 rounded">
+                  <div class="flex items-center gap-4">
+                    <span data-design-text-token="mono-sm" class="w-20 shrink-0 font-mono text-mono-sm text-brick-maroon tabular-nums">10:15 AM</span>
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Database Management Systems (BCS502)</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">V Sem CSE · Sec B · Room LH-301 · 60 students</p>
+                    </div>
+                  </div>
+                  <button type="button" class="min-h-[36px] px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-container shrink-0">Mark Now</button>
+                </div>
+
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-4">
+                    <span data-design-text-token="mono-sm" class="w-20 shrink-0 font-mono text-mono-sm text-on-surface-variant tabular-nums">02:00 PM</span>
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Data Structures Lab — Batch B1</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">III Sem CSE · Sec A · Lab-2 · 30 students</p>
+                    </div>
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm shrink-0">Upcoming</span>
+                </div>
+
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-4">
+                    <span data-design-text-token="mono-sm" class="w-20 shrink-0 font-mono text-mono-sm text-on-surface-variant tabular-nums">04:00 PM</span>
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Mentoring Review Hour</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Faculty Cabin F-12 · 3 scheduled mentees</p>
+                    </div>
+                  </div>
+                  <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm shrink-0">Upcoming</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Syllabus Coverage Ring per Subject (5 cols) -->
+            <section class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 stagger-card" style="animation-delay: 240ms;">
+              <div class="flex items-center justify-between gap-4 border-b border-outline-variant pb-4 mb-4">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Syllabus Coverage</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Planned vs. completed hours</p>
+                </div>
+                <a href="#lesson-plan" class="font-label text-label-md text-on-surface hover:text-brick-maroon underline underline-offset-4">Lesson Plan</a>
+              </div>
+
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-4 p-3 rounded border border-outline-variant bg-surface">
+                  <div class="flex items-center gap-3.5">
+                    <svg class="w-12 h-12 shrink-0 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+                      <circle cx="22" cy="22" r="18" fill="none" stroke="#D5CEC0" stroke-width="4"></circle>
+                      <circle class="ring-progress" cx="22" cy="22" r="18" fill="none" stroke="#2F6B48" stroke-width="4" stroke-dasharray="113.1" stroke-dashoffset="21.5" stroke-linecap="round" style="transform-box: fill-box; transform-origin: center; transition: stroke-dashoffset 600ms ease-out;"></circle>
+                    </svg>
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Data Structures (BCS304)</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">34 of 42 hrs · Unit 4 active</p>
+                    </div>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-sage tabular-nums">81%</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-4 p-3 rounded border border-outline-variant bg-surface">
+                  <div class="flex items-center gap-3.5">
+                    <svg class="w-12 h-12 shrink-0 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+                      <circle cx="22" cy="22" r="18" fill="none" stroke="#D5CEC0" stroke-width="4"></circle>
+                      <circle class="ring-progress" cx="22" cy="22" r="18" fill="none" stroke="#8A4F0E" stroke-width="4" stroke-dasharray="113.1" stroke-dashoffset="29.4" stroke-linecap="round" style="transform-box: fill-box; transform-origin: center; transition: stroke-dashoffset 600ms ease-out;"></circle>
+                    </svg>
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">DBMS (BCS502)</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">29 of 39 hrs · 2 hrs behind</p>
+                    </div>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-amber tabular-nums">74%</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-4 p-3 rounded border border-outline-variant bg-surface">
+                  <div class="flex items-center gap-3.5">
+                    <svg class="w-12 h-12 shrink-0 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+                      <circle cx="22" cy="22" r="18" fill="none" stroke="#D5CEC0" stroke-width="4"></circle>
+                      <circle class="ring-progress" cx="22" cy="22" r="18" fill="none" stroke="#1B2A41" stroke-width="4" stroke-dasharray="113.1" stroke-dashoffset="13.6" stroke-linecap="round" style="transform-box: fill-box; transform-origin: center; transition: stroke-dashoffset 600ms ease-out;"></circle>
+                    </svg>
+                    <div>
+                      <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Engg. Math III (BMATS301)</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">37 of 42 hrs · On schedule</p>
+                    </div>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">88%</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Mini Attendance & Marks Charts with 75% Threshold & Table Fallback -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Mini Attendance Chart -->
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 stagger-card" style="animation-delay: 280ms;">
+              <div class="flex items-center justify-between gap-4 border-b border-outline-variant pb-4 mb-5">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Subject Attendance vs. 75% Threshold</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Average cumulative attendance across sections</p>
+                </div>
+                <div role="tablist" aria-label="Attendance view" class="inline-flex items-center gap-1 p-1 rounded bg-surface-container-low border border-outline-variant">
+                  <button type="button" role="tab" aria-selected="true" data-chart-toggle="att-chart" class="px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface">Chart</button>
+                  <button type="button" role="tab" aria-selected="false" data-chart-toggle="att-table" class="px-2.5 py-1 rounded font-label text-label-sm text-on-surface-variant hover:text-on-surface">Table</button>
+                </div>
+              </div>
+
+              <div id="att-chart" class="relative flex flex-col gap-4 pt-2">
+                <!-- 75% Threshold Marker -->
+                <div class="relative flex flex-col gap-3.5">
+                  <div class="absolute top-0 bottom-0 left-[75%] border-l border-dashed border-brick-maroon z-10 pointer-events-none">
+                    <span data-design-text-token="label-sm" class="absolute -top-5 -translate-x-1/2 px-1 bg-surface-container-lowest font-label text-label-sm text-brick-maroon tabular-nums">75%</span>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">BCS304 · Data Structures (III-A)</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-sage tabular-nums">86.4%</span>
+                    </div>
+                    <div class="h-3 w-full rounded bg-surface-container-low overflow-hidden">
+                      <div class="bar-fill h-full bg-sage rounded" style="width: 86.4%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">BCS502 · DBMS (V-B)</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-amber tabular-nums">78.2%</span>
+                    </div>
+                    <div class="h-3 w-full rounded bg-surface-container-low overflow-hidden">
+                      <div class="bar-fill h-full bg-amber rounded" style="width: 78.2%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">BMATS301 · Engg. Math III (III-B)</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">89.1%</span>
+                    </div>
+                    <div class="h-3 w-full rounded bg-surface-container-low overflow-hidden">
+                      <div class="bar-fill h-full bg-ink-navy rounded" style="width: 89.1%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="att-table" class="hidden overflow-x-auto">
+                <table class="w-full border-collapse text-left">
+                  <thead class="bg-surface-container-low border-b border-antique-gold-hairline">
+                    <tr>
+                      <th scope="col" class="px-3 py-2 font-label text-label-md text-on-surface">Subject</th>
+                      <th scope="col" class="px-3 py-2 text-right font-label text-label-md text-on-surface">Avg %</th>
+                      <th scope="col" class="px-3 py-2 text-right font-label text-label-md text-on-surface">&lt; 75%</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    <tr>
+                      <td class="px-3 py-2 font-body text-body-md text-on-surface">BCS304 Data Structures</td>
+                      <td class="px-3 py-2 text-right font-mono text-mono-sm text-sage tabular-nums">86.4%</td>
+                      <td class="px-3 py-2 text-right font-mono text-mono-sm text-on-surface tabular-nums">4</td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2 font-body text-body-md text-on-surface">BCS502 DBMS</td>
+                      <td class="px-3 py-2 text-right font-mono text-mono-sm text-amber tabular-nums">78.2%</td>
+                      <td class="px-3 py-2 text-right font-mono text-mono-sm text-brick-maroon tabular-nums">9</td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2 font-body text-body-md text-on-surface">BMATS301 Engg. Math III</td>
+                      <td class="px-3 py-2 text-right font-mono text-mono-sm text-on-surface tabular-nums">89.1%</td>
+                      <td class="px-3 py-2 text-right font-mono text-mono-sm text-on-surface tabular-nums">2</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Mini CIE Marks Chart -->
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 stagger-card" style="animation-delay: 320ms;">
+              <div class="flex items-center justify-between gap-4 border-b border-outline-variant pb-4 mb-5">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">CIE-2 Class Average (Max 25)</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pass mark: 10 / 25 (40%)</p>
+                </div>
+                <div role="tablist" aria-label="Marks view" class="inline-flex items-center gap-1 p-1 rounded bg-surface-container-low border border-outline-variant">
+                  <button type="button" role="tab" aria-selected="true" data-chart-toggle="marks-chart" class="px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface">Chart</button>
+                  <button type="button" role="tab" aria-selected="false" data-chart-toggle="marks-table" class="px-2.5 py-1 rounded font-label text-label-sm text-on-surface-variant hover:text-on-surface">Table</button>
+                </div>
+              </div>
+
+              <div id="marks-chart" class="flex flex-col gap-3.5 pt-2">
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">BCS304 · Data Structures</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">20.4 / 25</span>
+                  </div>
+                  <div class="h-3 w-full rounded bg-surface-container-low overflow-hidden">
+                    <div class="bar-fill h-full bg-ink-navy rounded" style="width: 81.6%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">BCS502 · DBMS</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">18.1 / 25</span>
+                  </div>
+                  <div class="h-3 w-full rounded bg-surface-container-low overflow-hidden">
+                    <div class="bar-fill h-full bg-antique-gold rounded" style="width: 72.4%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">BMATS301 · Engg. Math III</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-sage tabular-nums">21.8 / 25</span>
+                  </div>
+                  <div class="h-3 w-full rounded bg-surface-container-low overflow-hidden">
+                    <div class="bar-fill h-full bg-sage rounded" style="width: 87.2%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="marks-table" class="hidden overflow-x-auto">
+                <table class="w-full border-collapse text-left">
+                  <thead class="bg-surface-container-low border-b border-antique-gold-hairline">
+                    <tr>
+                      <th scope="col" class="px-3 py-2 font-label text-label-md text-on-surface">Subject</th>
+                      <th scope="col" class="px-3 py-2 text-right font-label text-label-md text-on-surface">CIE-2 Avg</th>
+                      <th scope="col" class="px-3 py-2 text-right font-label text-label-md text-on-surface">Below 10</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    <tr>
+                      <td class="px-3 py-2 font-body text-body-md text-on-surface">BCS304 Data Structures</td>
+                      <td class="px-3 py-2 text-right font-mono text-mono-sm text-on-surface tabular-nums">20.4 / 25</td>
+                      <td class="px-3 py-2 text-right font-mono text-mono-sm text-on-surface tabular-nums">2</td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2 font-body text-body-md text-on-surface">BCS502 DBMS</td>
+                      <td class="px-3 py-2 text-right font-mono text-mono-sm text-on-surface tabular-nums">18.1 / 25</td>
+                      <td class="px-3 py-2 text-right font-mono text-mono-sm text-brick-maroon tabular-nums">4</td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2 font-body text-body-md text-on-surface">BMATS301 Engg. Math III</td>
+                      <td class="px-3 py-2 text-right font-mono text-mono-sm text-sage tabular-nums">21.8 / 25</td>
+                      <td class="px-3 py-2 text-right font-mono text-mono-sm text-on-surface tabular-nums">0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Skeleton State -->
+        <div id="state-skeleton" class="hidden flex-col gap-6" aria-busy="true" aria-label="Loading faculty dashboard">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="h-20 rounded-lg bg-surface-container-low border border-outline-variant animate-pulse"></div>
+            <div class="h-20 rounded-lg bg-surface-container-low border border-outline-variant animate-pulse"></div>
+            <div class="h-20 rounded-lg bg-surface-container-low border border-outline-variant animate-pulse"></div>
+          </div>
+          <div class="h-64 rounded-lg bg-surface-container-low border border-outline-variant animate-pulse"></div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="state-empty" class="hidden bg-surface-container-lowest border border-outline-variant rounded-lg p-12 text-center flex-col items-center gap-3">
+          <span class="material-symbols-outlined text-[36px] text-on-surface-variant" aria-hidden="true">event_available</span>
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">No classes scheduled for this term</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-md mx-auto">Switch to an active academic term in the top bar or check your department timetable allocation.</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="state-error" class="hidden bg-brick-maroon-soft border border-brick-maroon/30 rounded-lg p-8 flex-col items-start gap-3">
+          <div class="flex items-center gap-2 text-on-brick-maroon-soft">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">error_outline</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm">Unable to load attendance summary</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-brick-maroon-soft">The academic ledger service did not respond. Your unsaved attendance drafts remain preserved locally.</p>
+          <button type="button" data-state-tab="live" class="min-h-[40px] px-4 py-2 rounded bg-brick-maroon text-on-brick-maroon font-label text-label-md">Retry Connection</button>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="border-t border-outline-variant px-8 py-4 bg-surface-container-lowest flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-ink-navy" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 3L5 8.5V17.5C5 25.4 10.55 32.5 18 34C25.45 32.5 31 25.4 31 17.5V8.5L18 3Z" stroke="currentColor" stroke-width="1.6"></path>
+          </svg>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Demo Institute of Engineering · Faculty Portal</span>
+        </div>
+        <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">DEMO – fictional data</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Live Toast Notification -->
+  <div id="live-toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-40 max-w-sm bg-ink-navy text-on-ink-navy border border-antique-gold-hairline rounded-lg p-4 flex items-start gap-3">
+    <span class="material-symbols-outlined text-[20px] text-antique-gold shrink-0 mt-0.5" aria-hidden="true">notification_important</span>
+    <div class="flex-1 min-w-0">
+      <p data-design-text-token="label-md" class="font-label text-label-md text-on-ink-navy">New Absence Alert</p>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container mt-0.5">Aarav Kulkarni (<span class="font-mono">1DM24CS001</span>) missed 3rd consecutive DBMS class.</p>
+    </div>
+    <button id="dismiss-toast" type="button" aria-label="Dismiss alert" class="text-on-primary-container hover:text-on-ink-navy">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      // Reduce effects toggle
+      const reduceBtn = document.getElementById('reduce-effects-btn');
+      reduceBtn?.addEventListener('click', () => {
+        const active = document.body.classList.toggle('reduce-effects');
+        reduceBtn.setAttribute('aria-pressed', String(active));
+      });
+
+      // Gentle 3D tilt (max 4 deg) on summary cards
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          if (document.body.classList.contains('reduce-effects')) return;
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(800px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+
+      // State preview tabs (Live / Skeleton / Empty / Error)
+      const stateTabs = document.querySelectorAll('[data-state-tab]');
+      const statePanels = ['live', 'skeleton', 'empty', 'error'];
+      stateTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-state-tab');
+          statePanels.forEach((s) => {
+            const el = document.getElementById('state-' + s);
+            if (!el) return;
+            if (s === target) {
+              el.classList.remove('hidden');
+              el.classList.add('flex');
+            } else {
+              el.classList.add('hidden');
+              el.classList.remove('flex');
+            }
+          });
+          document.querySelectorAll('[role="tab"][data-state-tab]').forEach((t) => {
+            const selected = t.getAttribute('data-state-tab') === target;
+            t.setAttribute('aria-selected', String(selected));
+            t.classList.toggle('bg-surface-container-lowest', selected);
+            t.classList.toggle('border', selected);
+            t.classList.toggle('border-outline-variant', selected);
+            t.classList.toggle('text-on-surface', selected);
+            t.classList.toggle('text-on-surface-variant', !selected);
+          });
+        });
+      });
+
+      // Chart / Table fallback toggles
+      document.querySelectorAll('[data-chart-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-chart-toggle');
+          const prefix = targetId.split('-')[0];
+          const chartEl = document.getElementById(prefix + '-chart');
+          const tableEl = document.getElementById(prefix + '-table');
+          const showTable = targetId.endsWith('table');
+          chartEl?.classList.toggle('hidden', showTable);
+          tableEl?.classList.toggle('hidden', !showTable);
+          btn.parentElement?.querySelectorAll('[data-chart-toggle]').forEach((t) => {
+            const sel = t === btn;
+            t.setAttribute('aria-selected', String(sel));
+            t.classList.toggle('bg-surface-container-lowest', sel);
+            t.classList.toggle('border', sel);
+            t.classList.toggle('border-outline-variant', sel);
+            t.classList.toggle('text-on-surface', sel);
+            t.classList.toggle('text-on-surface-variant', !sel);
+          });
+        });
+      });
+
+      // Toast dismiss & trigger
+      const toast = document.getElementById('live-toast');
+      document.getElementById('dismiss-toast')?.addEventListener('click', () => toast?.classList.add('hidden'));
+      document.getElementById('toast-trigger-btn')?.addEventListener('click', () => toast?.classList.toggle('hidden'));
+    })();
+  </script>
+
+
+</body></html>
