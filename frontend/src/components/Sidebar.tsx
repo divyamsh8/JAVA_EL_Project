@@ -78,6 +78,18 @@ export const Sidebar: React.FC = () => {
           </NavLink>
         </li>
         <li>
+          <NavLink to="/student/bunk-calculator" className={({ isActive }) => (isActive ? 'active' : '')}>
+            <Award size={18} />
+            <span>Bunk Calculator</span>
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/student/insights" className={({ isActive }) => (isActive ? 'active' : '')}>
+            <Award size={18} />
+            <span>Academic Insights</span>
+          </NavLink>
+        </li>
+        <li>
           <NavLink to="/calendar" className={({ isActive }) => (isActive ? 'active' : '')}>
             <Calendar size={18} />
             <span>{t('nav.calendar')}</span>
