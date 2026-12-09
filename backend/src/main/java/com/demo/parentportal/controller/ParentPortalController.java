@@ -39,7 +39,13 @@ public class ParentPortalController {
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
         boolean isAdmin = user.getRole().getName().contains("ADMIN");
-        List<Student> ownStudents = studentRepository.findByUserId(user.getId());
+        boolean isStudentRole = user.getRole().getName().contains("STUDENT");
+        List<Student> ownStudents = isStudentRole
+                ? studentRepository.findByStudentUserId(user.getId())
+                : studentRepository.findByUserId(user.getId());
+        if (ownStudents.isEmpty() && !isStudentRole) {
+            ownStudents = studentRepository.findByStudentUserId(user.getId());
+        }
 
         if (isAdmin) {
             if (requestedStudentId != null) return requestedStudentId;
@@ -51,8 +57,8 @@ public class ParentPortalController {
         }
 
         Set<Long> allowedStudentIds = ownStudents.stream().map(Student::getId).collect(Collectors.toSet());
-        // Also if parent entity exists, allow all siblings
-        if (ownStudents.get(0).getParent() != null) {
+        // Only parents can access siblings under the same parent_id
+        if (!isStudentRole && ownStudents.get(0).getParent() != null) {
             List<Student> siblings = studentRepository.findByParentId(ownStudents.get(0).getParent().getId());
             siblings.forEach(s -> allowedStudentIds.add(s.getId()));
         }

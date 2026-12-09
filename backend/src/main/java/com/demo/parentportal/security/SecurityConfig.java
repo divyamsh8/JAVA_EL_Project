@@ -77,8 +77,8 @@ public class SecurityConfig {
                         ).permitAll()
                         .requestMatchers("/api/v1/admin/**").hasAnyRole("SUPER_ADMIN", "DEPT_ADMIN")
                         .requestMatchers("/api/v1/staff/**").hasAnyRole("FACULTY", "PROCTOR", "SUPER_ADMIN", "DEPT_ADMIN")
-                        .requestMatchers("/api/v1/student/**").hasAnyRole("STUDENT", "SUPER_ADMIN")
-                        .requestMatchers("/api/v1/parent/**").hasAnyRole("PARENT", "SUPER_ADMIN")
+                        .requestMatchers("/api/v1/student/**").hasAnyRole("STUDENT", "PARENT", "SUPER_ADMIN")
+                        .requestMatchers("/api/v1/parent/**").hasAnyRole("PARENT", "STUDENT", "SUPER_ADMIN")
                         .anyRequest().permitAll() // Allow SPA client-side routes to be served
                 )
                 .authenticationProvider(authenticationProvider())

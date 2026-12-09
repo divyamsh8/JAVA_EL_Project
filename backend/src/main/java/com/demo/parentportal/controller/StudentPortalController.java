@@ -20,7 +20,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/student")
-@PreAuthorize("hasAnyRole('STUDENT', 'SUPER_ADMIN')")
+@PreAuthorize("hasAnyRole('STUDENT', 'PARENT', 'SUPER_ADMIN')")
 @RequiredArgsConstructor
 public class StudentPortalController {
 
@@ -33,6 +33,9 @@ public class StudentPortalController {
         User user = userRepository.findByUsername(auth.getName())
                 .orElseThrow(() -> new RuntimeException("User not found"));
         List<Student> students = studentRepository.findByStudentUserId(user.getId());
+        if (students.isEmpty()) {
+            students = studentRepository.findByUserId(user.getId());
+        }
         if (students.isEmpty()) {
             throw new AccessDeniedException("No student profile linked to this account");
         }
